@@ -48,10 +48,10 @@ The frontend sends a move. The backend checks it against the rules, saves it, an
 
 ## Decisions
 
-- **The server owns the rules.** All checkers logic lives in the Java backend. With every game state, it sends the list of legal moves, and the frontend only highlights and submits those. The rules live in one place, can't get out of sync, and can't be bypassed by sending an illegal move.
-- **A multi-jump is one move.** A move is the full path of squares the piece visits, so a multi-jump is validated and saved as a single turn. In the UI, the player clicks each landing square in order before it's sent.
-- **Simple storage.** The board is saved as a 64-character string in MySQL, with each move in a history table. I used plain SQL through JdbcTemplate instead of an ORM, to keep the data layer small and easy to follow.
-- **Core game first.** I put the time into a correct, tested game and a clean UI rather than extra features.
+- **The server owns the rules.** All the checkers logic is in the Java backend. Every time the game state changes, the backend sends back the list of legal moves, and the frontend just highlights those and submits whichever one the player picks. I liked having the rules in one place, since that way the frontend and backend can't disagree and nobody can sneak in an illegal move.
+- **A multi-jump counts as one move.** A move is the whole path the piece takes, so a double or triple jump gets checked and saved as one turn. In the UI you click each landing square, and once the path is complete, it gets sent.
+- **Kept storage simple.** The board is stored as a 64-character string in MySQL, and each move goes into a history table. I went with plain SQL (JdbcTemplate) instead of an ORM because the data is small and I wanted it easy to read.
+- **Core game first.** I'd rather have a game that plays correctly and feels good than a bunch of half-finished features, so that's where most of my time went.
 
 ## Trade-offs
 
